@@ -1,0 +1,122 @@
+{
+  "sun": [
+    "¿Te gusta el sol, cara de tortilla? Genio.",
+    "Sol a pleno, cara de muñeco de nieve.",
+    "Ponete gorra, cabeza de rodilla.",
+    "Salí a la calle, inspector de baldosas.",
+    "Lindo día. Lástima que saliste vos, sorete.",
+    "¡Ooaaa, salió el sol, gato!",
+    "Hay sol. Andá a lavarte el orto y salí.",
+    "Sol radiante, cara de tarteleta."
+  ],
+  "partly": [
+    "Este clima me tiene los huevos lacios.",
+    "Hola, carita de tapa de inodoro.",
+    "Sol a medias, como tu cerebro, pelotudo.",
+    "Asomó el sol, cara de tapa de empanada.",
+    "Ni el sol te quiere ver, cara de alfajor.",
+    "Más al pedo que cenicero de moto, como vos.",
+    "Nubes y sol, cara de galleta de campo.",
+    "Eh, gato, ¿qué mirás? Andá a laburar."
+  ],
+  "partlyNight": [
+    "Hola, carita de plato volador.",
+    "La luna se tapó por tu jeta, bagarto.",
+    "Andá a dormir, cara de escarapela.",
+    "Qué mirás la luna, cortocircuito hablante.",
+    "¿Qué hacés despierto, pokemon?",
+    "Cerrá la ventana, tobogán de piojos.",
+    "Ni las nubes te bancan, gil de mierda.",
+    "Dormite, arruinador de alegrías."
+  ],
+  "cloud": [
+    "Mirá este cielo de mierda...",
+    "Eh, gato, ¿y el sol? Te lo afanaron.",
+    "Nublado, cara de cartel de no estacionar.",
+    "Este día me caga la vida.",
+    "Nublado como tu futuro, boludo esférico.",
+    "Hola, cara de tapita sin premio.",
+    "Qué cara de orto el cielo. Y vos ni te cuento.",
+    "Día feo, pero vos le ganás, cara de pascualina."
+  ],
+  "rain": [
+    "Llueve. Hasta el cielo llora por tu vida.",
+    "Gris, mojado y solo. El día también.",
+    "Llueve y no te escribió nadie, fantasma.",
+    "¡Pero me cago en la puta, la ropa!",
+    "Lluvia, mate y no ver a nadie. Un lujo.",
+    "¡Ooaaa, tortas fritas! Poné la pava, gato.",
+    "Llueve: hoy no se sale ni en pedo. Hermoso.",
+    "Dormir con lluvia, la concha de la lora, qué bien."
+  ],
+  "storm": [
+    "¡Dios mío, qué tormenta de mierda!",
+    "¡Adentro, pelotudo, que te parte un rayo!",
+    "Desenchufá todo, cortocircuito hablante.",
+    "Te cagás con un trueno, fantasma.",
+    "Tengo las pelotas como dos planetarios.",
+    "Se pudrió todo, cara de paleta de ping pong.",
+    "Truena, y no es tu culo, por una vez.",
+    "Rajá de abajo del árbol, leñador de bonsái."
+  ],
+  "snow": [
+    "¡Abrime, pelotudo, que me congelo!",
+    "Nieva, cara de muñeco de nieve.",
+    "Abrigate, sangre de pato.",
+    "Se te congeló la única neurona, boludo.",
+    "Hace un frío de cagarse, cara de marsopa.",
+    "Te vas a caer de culo, Tarzán de macetas.",
+    "Estás duro de frío, pokemon.",
+    "Frío, inútil y blanco: parecés vos."
+  ],
+  "fog": [
+    "¿De dónde venís, de Saturno, pelotudo?",
+    "No se ve una mierda. Mejor, por tu cara.",
+    "Prendé las luces, pedazo de animal.",
+    "Con niebla zafás, cara de tapa de inodoro.",
+    "Más perdido que vos en un examen, burro.",
+    "Mirá por dónde vas, boludo esférico.",
+    "No ves nada, como siempre, gil de mierda.",
+    "Entre la niebla, un fantasma: vos."
+  ],
+  "clear": [
+    "¿De dónde venís, de Saturno, pelotudo?",
+    "Mil estrellas y vos, estrellado.",
+    "Qué mirás el cielo, cara de plato volador.",
+    "Dormite, la concha de la lora.",
+    "Noche hermosa, lástima tu jeta.",
+    "Ni la luna te da bola, pelotudo.",
+    "Dejá el celu, cementerio de choripanes.",
+    "No salís ni a la vereda, fantasma."
+  ],
+  "calor": [
+    "{t} de térmica. Andá a cagar.",
+    "Calor de mierda, la puta que lo parió.",
+    "¿Te gusta el calor? Genio.",
+    "{t} grados y uno diciendo \"qué lindo\". Forro.",
+    "Te chiva hasta el orto, cara de tortilla.",
+    "Del frío te abrigás. De esto no te salva nadie.",
+    "Ni en bolas se aguanta. No pruebes, bagarto.",
+    "Prendé el aire, gato, aunque llores la boleta."
+  ],
+  "humedo": [
+    "Esto no es aire, es sopa.",
+    "Lo que mata es la humedad, y vos, pelotudo.",
+    "Se te pegan los huevos a la gamba.",
+    "Pegajoso como vos a las 3 de la mañana.",
+    "Respirás y tragás agua, cara de marsopa.",
+    "Bañate de nuevo, roñoso. No va a servir.",
+    "Pelo de escoba, cara de orto: es la humedad.",
+    "Humedad de mierda. Transpirás sentado, gato."
+  ],
+  "frio": [
+    "{t} de térmica. Se te caen las bolas.",
+    "Hace un frío de cagarse, cara de marsopa.",
+    "Abrigate, sangre de pato.",
+    "Se te congeló la única neurona, boludo.",
+    "Doble calzoncillo, gato. No te hagas el duro.",
+    "Frío hermoso. Mejor que el calor de mierda.",
+    "No salgas de la cama, pokemon.",
+    "Tomate un mate antes de quedar duro, fantasma."
+  ]
+}
