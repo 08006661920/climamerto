@@ -1,4 +1,4 @@
-"""Vuelve agresivos a los personajes: borra la cara original y dibuja otra encima."""
+"""Makes the characters aggressive: erases the original face and draws another."""
 
 import io
 
@@ -7,11 +7,11 @@ from PIL import Image
 import genio
 import pepe
 
-U = 3  # lado de un "píxel" del dibujo original, en píxeles reales
-# La app recorta la plancha con esta grilla fija (está en su código).
+U = 3  # side of one "pixel" of the original art, in real pixels
+# The app crops the sheet with this fixed grid (it is in its code).
 XS = (0, 180, 350, 515, 680, 850, 1024)
 YS = (0, 200, 375, 530, 695, 850, 1005, 1160, 1330, 1536)
-X0, X1 = 26, 168  # franja de la primera columna que ocupa el personaje
+X0, X1 = 26, 168  # span of the first column taken by the character
 
 PALETA = {
     "K": "#0b0b12",
@@ -306,7 +306,7 @@ def espejo(dibujo):
 
 
 def pintar(img, dibujo, cx, cy):
-    """Dibuja centrado en (cx, cy), sin salirse de la imagen."""
+    """Draws centered at (cx, cy), staying inside the image."""
     filas = dibujo.strip("\n").split("\n")
     an, al = max(map(len, filas)) * U, len(filas) * U
     x = min(max(cx - an // 2, 0), img.width - an)
@@ -320,7 +320,7 @@ def pintar(img, dibujo, cx, cy):
 
 
 def borrar(img, x0, y0, x1, y1):
-    """Tapa un rectángulo interpolando entre sus bordes izquierdo y derecho."""
+    """Covers a rectangle by interpolating between its left and right edges."""
     p = img.load()
     for y in range(y0, y1):
         a, b = p[x0 - 1, y], p[x1, y]
@@ -329,8 +329,8 @@ def borrar(img, x0, y0, x1, y1):
             p[x, y] = tuple(round(m + (n - m) * t) for m, n in zip(a, b))
 
 
-# Por fila: ojos, boca, y qué borrar de la cara original. Coordenadas de la plancha.
-def _nube(y):  # y = centro de los ojos
+# Per row: eyes, mouth, and what to erase from the original face. Sheet coordinates.
+def _nube(y):  # y = center of the eyes
     return (
         (80, y),
         (114, y),
@@ -375,7 +375,7 @@ CARAS = [
     ((66, 1405), None, None, [(57, 1400, 76, 1413)]),
 ]
 
-# Una receta por celda: gesto + accesorios.
+# One recipe per cell: expression + accessories.
 RECETAS = [
     ["sadico mano", "genio GENIO!", "risa birra OOAAA", "troll berenjena", "derretido"],
     ["fumado tetra", "genio OAAA!!", "bronca mano", "lado berenjena", "bronca POKEMON"],
@@ -404,7 +404,7 @@ RECETAS = [
 
 def dibujar(base, fila, receta):
     gesto, *extras = receta.split()
-    if gesto in ("genio", "pepe"):  # reemplazan al personaje entero; el texto va abajo
+    if gesto in ("genio", "pepe"):  # they replace the whole character; text goes below
         img = (
             genio.perfil(fila, *base.size, U)
             if gesto == "genio"
@@ -425,7 +425,7 @@ def dibujar(base, fila, receta):
             pintar(img, espejo(dibujo) if i else dibujo, x, y + dy)
 
     def en_boca(dibujo, dy=0):
-        # En "partly" la boca queda contra la nube: entra solo si es chata.
+        # In "partly" the mouth sits against the cloud: only a flat one fits.
         if b and (fila != 1 or dibujo.strip("\n").count("\n") < 3):
             pintar(img, dibujo, b[0], b[1] + dy)
 
@@ -461,7 +461,7 @@ def dibujar(base, fila, receta):
         en_ojos(OJO, 3)
         en_ojos(CEJA, -8)
         en_boca(TROLL, 6)
-    elif gesto == "derretido":  # chorrea por abajo y transpira
+    elif gesto == "derretido":  # drips from the bottom and sweats
         for x, largo in ((44, 5), (53, 9), (62, 6), (71, 11), (80, 7)):
             pintar(img, "\n".join(["OYYO"] * largo + [".OO."]), x, 145 + largo * U // 2)
         en_ojos("K...K\n.K.K.\n..K..\n.K.K.\nK...K")
@@ -474,7 +474,7 @@ def dibujar(base, fila, receta):
     elif gesto == "vomito":
         en_ojos("K...K\n.K.K.\n..K..\n.K.K.\nK...K")
         pintar(img, VOMITO, b[0], b[1] + 19)
-    elif gesto == "pis":  # la lluvia es pis
+    elif gesto == "pis":  # the rain is pee
         en_ojos(OJO_RISA)
         en_boca(LENGUA, 5)
         p = img.load()
@@ -506,7 +506,7 @@ def dibujar(base, fila, receta):
         elif e == "sorete":
             pintar(img, SORETE, 62 if fila != 8 else 85, 23 if fila != 8 else 62)
         else:
-            # Los carteles largos van arriba de todo para no tapar la cara.
+            # Long signs go at the very top so they don't cover the face.
             pintar(img, cartel(e), ancho, 15 if len(e) > 4 else medio[1] - 42)
     return img
 

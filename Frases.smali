@@ -1,5 +1,5 @@
-# Elige el grupo de frases según la sensación térmica y la humedad.
-# Umbrales: calor >= 32 (0x20), húmedo >= 26 (0x1a) con 75 % (0x4b), frío <= 8.
+# Picks the phrase group from the feels-like temperature and humidity.
+# Thresholds: calor >= 32 (0x20), humedo >= 26 (0x1a) with 75 % (0x4b), frio <= 8.
 .class public final Lar/climita/app/Frases;
 .super Ljava/lang/Object;
 
@@ -8,7 +8,7 @@
     invoke-virtual {p0}, Lar/climita/app/Weather;->getFeels()Ljava/lang/Integer;
     move-result-object v0
     if-nez v0, :hay
-    # Sin sensación térmica, la temperatura común.
+    # No feels-like value: use the plain temperature.
     invoke-virtual {p0}, Lar/climita/app/Weather;->getTemperature()I
     move-result v0
     return v0
@@ -22,7 +22,7 @@
     .registers 5
     invoke-virtual {p0}, Lar/climita/app/Weather;->getAppearanceKey()Ljava/lang/String;
     move-result-object v0
-    # Con lluvia, tormenta, nieve o niebla manda el clima, no la temperatura.
+    # With rain, storm, snow or fog the weather wins, not the temperature.
     const-string v1, "rain storm snow fog"
     invoke-virtual {v1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
     move-result v1
@@ -57,7 +57,7 @@
     return-object v0
 .end method
 
-# Cambia {t} por la sensación térmica.
+# Replaces {t} with the feels-like temperature.
 .method public static completar(Ljava/lang/String;Lar/climita/app/Weather;)Ljava/lang/String;
     .registers 4
     invoke-static {p1}, Lar/climita/app/Frases;->termica(Lar/climita/app/Weather;)I

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma Climamerto a partir del APK de Climita -> salida/climamerto.apk"""
+"""Builds Climamerto from Climita's APK -> salida/climamerto.apk"""
 
 import json
 import struct
@@ -7,22 +7,22 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-from codigo import cambiar_codigo
+from codigo import cambiar_codigo, compilar_aviso
 from dibujos import cambiar_dibujos
 import icono
 
 AQUI = Path(__file__).resolve().parent
 ORIGINAL = AQUI / "original/Climita-0.3.4.apk"
 TOOLS = Path.home() / "Android/Sdk/build-tools/36.0.0"
-# Si se pierde esta firma, nadie puede actualizar sin desinstalar.
+# If this signing key is lost, nobody can update without uninstalling first.
 FIRMA = Path.home() / ".config/climamerto"
 
 NOMBRE = "Climamerto"
-# Subir los dos en cada versión: Android compara el código, la gente lee el nombre.
-VERSION_CODIGO, VERSION = 1, "1.0.0"
+# Bump both on every release: Android compares the code, people read the name.
+VERSION_CODIGO, VERSION = 2, "1.1.0"
 
-# Solo estos strings exactos; los nombres de clase (ar.climita.app.MainActivity,
-# etc.) siguen existiendo así en el código.
+# Only these exact strings; class names (ar.climita.app.MainActivity, etc.)
+# keep their original form in the code.
 VIEJO, NUEVO = "ar.climita.app", "ar.climamerto.app"
 PERMISO = ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
 MANIFEST = {
@@ -32,9 +32,9 @@ MANIFEST = {
     "Climita": NOMBRE,
     "0.3.4": VERSION,
 }
-# El ícono original es un vector; el nuestro es un PNG con otra ruta.
+# The original icon is a vector; ours is a PNG at a different path.
 ICONO_VIEJO, ICONO = "res/drawable/climita_logo.xml", "res/drawable/climamerto_logo.png"
-# Descripciones del widget y ruta del ícono.
+# Widget descriptions and icon path.
 RECURSOS = {ICONO_VIEJO: ICONO} | {
     t: t.replace("Climita", NOMBRE)
     for t in (
@@ -55,8 +55,8 @@ def _codificar(texto, utf8):
 
 
 def cambiar_textos(datos, pos, cambios):
-    """Cambia textos del string pool que empieza en pos: agrega los nuevos al final
-    y apunta ahí. Devuelve los datos y el índice de cada texto."""
+    """Changes strings in the pool starting at pos: appends the new ones at the end
+    and points to them. Returns the data and the index of each string."""
     tipo, cab, tam, n, _, flags, inicio, estilos = struct.unpack_from(
         "<HHIIIIII", datos, pos
     )
@@ -68,9 +68,9 @@ def cambiar_textos(datos, pos, cambios):
     for i, off in enumerate(struct.unpack_from(f"<{n}I", pool, cab)):
         p = inicio + off
         if utf8:
-            p += 2 if pool[p] & 0x80 else 1  # largo en caracteres
+            p += 2 if pool[p] & 0x80 else 1  # length in characters
             largo = pool[p]
-            if largo & 0x80:  # los nuestros son todos cortos
+            if largo & 0x80:  # all of ours are short
                 continue
             texto = pool[p + 1 : p + 1 + largo].decode("utf-8", "replace")
         else:
@@ -83,7 +83,7 @@ def cambiar_textos(datos, pos, cambios):
     assert set(cambios) <= set(indices), f"faltan: {set(cambios) - set(indices)}"
     extra += b"\0" * (-len(extra) % 4)
     struct.pack_into("<I", pool, 4, tam + len(extra))
-    struct.pack_into("<I", pool, 16, flags & ~1)  # ya no está ordenado
+    struct.pack_into("<I", pool, 16, flags & ~1)  # no longer sorted
     if estilos:
         struct.pack_into("<I", pool, 24, estilos + len(extra))
     nuevo = (
@@ -108,7 +108,7 @@ def cambiar_manifest(datos):
 def cambiar_frases(datos):
     arte = json.loads(datos)
     frases = json.loads((AQUI / "frases.json").read_text())
-    # La app sortea un número según el clima y lo usa en cualquier grupo.
+    # The app draws a number based on the weather and uses it in any group.
     assert {len(v) for v in frases.values()} == {8}, "tienen que ser 8 frases por grupo"
     assert set(frases) == set(arte["captions"]) | {"calor", "humedo", "frio"}
     arte["captions"] = frases
@@ -137,6 +137,9 @@ def main():
             if info.filename in CAMBIOS:
                 datos = CAMBIOS[info.filename](datos)
             sal.writestr(info, datos, info.compress_type)
+        # The original ends at classes5.dex; Android requires consecutive numbers.
+        assert "classes6.dex" not in ent.namelist()
+        sal.writestr("classes6.dex", compilar_aviso(), zipfile.ZIP_DEFLATED)
     subprocess.run(
         [TOOLS / "zipalign", "-f", "-P", "16", "4", crudo, final], check=True
     )

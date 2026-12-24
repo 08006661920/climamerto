@@ -1,5 +1,5 @@
 #!/bin/sh
-# Arma la última versión y la manda al celu por KDE Connect.
+# Builds the latest version and sends it to the phone over KDE Connect.
 set -e
 cd "$(dirname "$0")"
 python3 armar.py

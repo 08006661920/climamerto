@@ -1,14 +1,15 @@
-"""Cambios en el código de la app: se desarma a smali, se edita y se vuelve a armar."""
+"""Code changes: the app is disassembled to smali, edited and reassembled."""
 
 import subprocess
 import tempfile
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
+SDK = Path.home() / "Android/Sdk"
 APP = "Lar/climita/app/"
 
-# Textos en pantalla. "climita" en minúscula y "Climita/0.2" quedan: son claves
-# internas y el identificador ante el servidor del clima.
+# On-screen strings. Lowercase "climita" and "Climita/0.2" stay: they are internal
+# keys and the identifier sent to the weather server.
 TEXTOS = [
     '"Climita"',
     '"Sobre Climita"',
@@ -31,6 +32,24 @@ def _java(jar, *args):
 def _reemplazar(texto, viejo, nuevo):
     assert texto.count(viejo) == 1, f"se esperaba una vez: {viejo}"
     return texto.replace(viejo, nuevo)
+
+
+def compilar_aviso():
+    """Aviso.java -> dex. Kept separate: the app accepts several classesN.dex."""
+    android = SDK / "platforms/android-37.0/android.jar"
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        subprocess.run(
+            ["javac", "--release", "11", "-encoding", "UTF-8", "-cp", android]
+            + ["-d", tmp / "clases", AQUI / "Aviso.java"],
+            check=True,
+        )
+        subprocess.run(
+            [SDK / "build-tools/36.0.0/d8", "--release", "--min-api", "26"]
+            + ["--lib", android, "--output", tmp, *(tmp / "clases").rglob("*.class")],
+            check=True,
+        )
+        return (tmp / "classes.dex").read_bytes()
 
 
 def cambiar_codigo(datos, nombre):
@@ -56,7 +75,7 @@ def cambiar_codigo(datos, nombre):
                 archivo.write_text(texto)
         assert not faltan, f"no están en el código: {faltan}"
 
-        # La frase sale de caption(): le cambiamos el grupo y completamos {t}.
+        # Phrases come from caption(): we change the group and fill in {t}.
         arte = app / "PixelArt.smali"
         texto = arte.read_text()
         inicio = texto.index(".method public final caption(")
@@ -74,6 +93,21 @@ def cambiar_codigo(datos, nombre):
         )
         arte.write_text(texto[:inicio] + metodo + texto[fin:])
         (app / "Frases.smali").write_text((AQUI / "Frases.smali").read_text())
+
+        # When the app opens, Aviso.java checks for a new version.
+        principal = app / "MainActivity.smali"
+        crear = (
+            "    invoke-super {p0, p1}, Landroidx/activity/ComponentActivity;"
+            "->onCreate(Landroid/os/Bundle;)V\n"
+        )
+        principal.write_text(
+            _reemplazar(
+                principal.read_text(),
+                crear,
+                crear + "    invoke-static {p0, p1}, Lar/climamerto/Aviso;"
+                "->revisar(Landroid/app/Activity;Landroid/os/Bundle;)V\n",
+            )
+        )
 
         _java("smali", "a", "--api", "26", "-o", tmp / "nuevo.dex", tmp / "smali")
         return (tmp / "nuevo.dex").read_bytes()

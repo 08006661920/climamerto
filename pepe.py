@@ -1,4 +1,4 @@
-"""Pepe Argento en pixel art, a los gritos bajo la lluvia."""
+"""Pepe Argento in pixel art, yelling in the rain."""
 
 from PIL import Image, ImageDraw
 
@@ -21,7 +21,7 @@ def retrato(ancho, alto, u):
         (39, 32),
     ):
         d.line((x + 1, y, x, y + 3), fill="#3aa7ff", width=2)
-    # Camiseta de Racing y cuello.
+    # Racing jersey and neck.
     d.polygon(
         [(6, al), (9, 41), (17, 38), (30, 38), (38, 41), (41, al)],
         fill=BLANCO,
@@ -31,7 +31,7 @@ def retrato(ancho, alto, u):
         d.rectangle((x, 42 if x in (11, 35) else 40, x + 3, al), fill=CELESTE)
     d.rectangle((18, 35, 29, 40), fill=SOMBRA)
     d.line([(17, 38), (23, 43), (30, 38)], fill=NEGRO)
-    # Orejas, cabeza y pelo corto con entradas.
+    # Ears, head and short receding hair.
     for x in (9, 34):
         d.ellipse((x, 17, x + 4, 24), fill=PIEL, outline=NEGRO)
     d.rounded_rectangle((11, 4, 36, 38), radius=9, fill=PIEL, outline=NEGRO)
@@ -57,14 +57,14 @@ def retrato(ancho, alto, u):
         fill=PELO,
         outline=NEGRO,
     )
-    # Cejas en alto, ojos desorbitados.
+    # Raised eyebrows, bulging eyes.
     d.line([(14, 14), (17, 12), (21, 13)], fill=PELO, width=2)
     d.line([(26, 13), (30, 12), (33, 14)], fill=PELO, width=2)
     for x in (15, 26):
         d.ellipse((x, 15, x + 6, 21), fill=BLANCO, outline=NEGRO)
         d.rectangle((x + 3, 17, x + 4, 19), fill=NEGRO)
         d.line((x + 1, 23, x + 5, 23), fill=SOMBRA)
-    # Nariz, bigote y grito.
+    # Nose, mustache and yell.
     d.polygon([(23, 18), (21, 24), (22, 25), (26, 25), (27, 24), (24, 18)], fill=SOMBRA)
     d.polygon(
         [(23, 25), (17, 27), (15, 30), (32, 30), (30, 27), (25, 25)],

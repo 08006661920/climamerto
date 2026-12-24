@@ -1,4 +1,4 @@
-"""Ícono: el sol con cara de Genio y una nube de tormenta adelante."""
+"""Icon: the sun with the Genio face and a storm cloud in front."""
 
 import io
 import math
@@ -14,13 +14,13 @@ def dibujar():
     img = Image.new("RGBA", (48, 48))
     d = ImageDraw.Draw(img)
     cx, cy = 26, 20
-    for g in range(-150, 91, 30):  # rayos, salvo del lado de la cara
+    for g in range(-150, 91, 30):  # rays, except on the face side
         c, s = math.cos(math.radians(g)), math.sin(math.radians(g))
         d.line(
             (cx + 17 * c, cy + 17 * s, cx + 21 * c, cy + 21 * s), fill=BORDE, width=3
         )
     d.ellipse((cx - 14, cy - 14, cx + 14, cy + 14), fill=SOL, outline=NEGRO)
-    # Nariz, y la boca abierta como un tajo transparente en el disco.
+    # Nose, and the open mouth as a transparent cut in the disc.
     d.polygon([(13, 16), (12, 19), (7, 22), (7, 25), (14, 25), (18, 20)], fill=SOL)
     d.line([(13, 15), (12, 19), (7, 22), (7, 25), (13, 25), (11, 28)], fill=NEGRO)
     d.polygon([(5, 27), (25, 26), (26, 29), (13, 40), (5, 40)], fill=(0, 0, 0, 0))
@@ -33,7 +33,7 @@ def dibujar():
     d.line([(26, 27), (26, 29)], fill=NEGRO)
     d.ellipse((13, 11, 22, 19), fill="#ffffff", outline=NEGRO)
     d.rectangle((13, 13, 16, 17), fill="#3a8fe0")
-    # Nube oscura con rayo.
+    # Dark cloud with lightning.
     bolas = ((21, 34, 31, 43), (27, 29, 38, 42), (35, 32, 46, 43))
     for x0, y0, x1, y1 in bolas:
         d.ellipse((x0 - 1, y0 - 1, x1 + 1, y1 + 1), fill=NEGRO)

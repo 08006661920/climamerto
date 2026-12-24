@@ -1,11 +1,11 @@
-"""El meme "Genio!" en pixel art, transformado según el clima."""
+"""The "Genio!" meme in pixel art, transformed by the weather."""
 
 import random
 
 from PIL import Image, ImageDraw
 
 NEGRO = "#0b0b12"
-# Uno por fila de la plancha: pelo, piel, ojo y efecto.
+# One per sheet row: hair, skin, eye and effect.
 ESTILOS = [
     ("#ffcc33", "#fff1d6", "#3a8fe0", "rayos"),  # sol
     ("#ffffff", "#fff1d6", "#3a8fe0", "gorra"),  # parcial: con visera, por el OAAA
@@ -20,13 +20,13 @@ ESTILOS = [
 
 
 def _pt(*puntos):
-    """Pasa de las medidas del meme original a "píxeles" del dibujo."""
+    """Converts the original meme's measurements to drawing "pixels"."""
     return [(round(15 + (x - 97) * 0.27), round(4 + (y - 8) * 0.25)) for x, y in puntos]
 
 
 def _cara(d, pelo, piel, ojo, alto):
     fondo = alto + 2
-    # Perfil completo; el hueco de la boca abierta queda afuera del contorno.
+    # Full profile; the open mouth is left outside the outline.
     d.polygon(
         _pt(
             (112, 55),
@@ -49,7 +49,7 @@ def _cara(d, pelo, piel, ojo, alto):
         fill=piel,
         outline=NEGRO,
     )
-    # Dientes de arriba y de abajo.
+    # Upper and lower teeth.
     for tira in (
         ((117, 118), (172, 113), (172, 119), (118, 130)),
         ((134, 160), (166, 144), (160, 152), (138, 168)),
@@ -58,7 +58,7 @@ def _cara(d, pelo, piel, ojo, alto):
     for x in (128, 143, 157):
         d.line(_pt((x, 117), (x, 126)), fill=NEGRO)
     d.line(_pt((150, 152), (152, 158)), fill=NEGRO)
-    # Ojo saltón y barba de tres días (siempre la misma: semilla fija).
+    # Bulging eye and stubble (always the same: fixed seed).
     d.ellipse(_pt((115, 62), (143, 90)), fill="#ffffff", outline=NEGRO)
     d.rectangle(_pt((117, 70), (125, 82)), fill=ojo)
     azar = random.Random(7)
